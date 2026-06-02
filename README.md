@@ -507,11 +507,9 @@ For questions, issues, or suggestions:
 
 ## 🙏 Acknowledgments
 
-- Built for **SRM University**
 - Powered by **FastAPI** and **React**
 - Enhanced with **Google Generative AI**
 
 ---
 
-**Happy Career Building! 🎓**
 
