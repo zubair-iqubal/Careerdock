@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      - DATABASE_URL=sqlite:///./db/app.db
+      - ALLOWED_ORIGINS=http://localhost:5173,http://frontend:5173
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/db:/app/db
+
+  chatbot:
+    build:
+      context: .
+      dockerfile: chatbot/Dockerfile
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    ports:
+      - "8001:8001"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      - VITE_API_URL=http://localhost:8000
+      - VITE_CHATBOT_URL=http://localhost:8001
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+      - chatbot

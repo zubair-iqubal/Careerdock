@@ -1,0 +1,44 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Vite
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+
+# IDE / OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local databases / generated runtime data
+*.db
+*.sqlite
+*.sqlite3
+**/db/*.db
+**/db/*.sqlite
+**/db/*.sqlite3
+
+# Duplicate nested workspace copy
+careerdock/
+
+
